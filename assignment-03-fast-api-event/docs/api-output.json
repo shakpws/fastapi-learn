@@ -1,0 +1,195 @@
+[
+  {
+    "method": "POST",
+    "path": "/login",
+    "status": 200,
+    "response": {
+      "access_token": "[redacted]",
+      "token_type": "bearer"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/events",
+    "status": 201,
+    "response": {
+      "title": "Python Workshop",
+      "description": "Learn FastAPI and PostgreSQL",
+      "date": "2027-02-20",
+      "location": "Lahore",
+      "max_capacity": 2,
+      "id": 1
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/events",
+    "status": 200,
+    "response": [
+      {
+        "title": "Python Workshop",
+        "description": "Learn FastAPI and PostgreSQL",
+        "date": "2027-02-20",
+        "location": "Lahore",
+        "max_capacity": 2,
+        "id": 1
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/events/1",
+    "status": 200,
+    "response": {
+      "title": "Python Workshop",
+      "description": "Learn FastAPI and PostgreSQL",
+      "date": "2027-02-20",
+      "location": "Lahore",
+      "max_capacity": 2,
+      "id": 1
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/events/1",
+    "status": 200,
+    "response": {
+      "title": "Python Workshop",
+      "description": "Updated workshop",
+      "date": "2027-02-20",
+      "location": "Lahore",
+      "max_capacity": 2,
+      "id": 1
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/events/1/registrations",
+    "status": 201,
+    "response": {
+      "name": "Ali Khan",
+      "email": "ali@example.com",
+      "id": 1,
+      "event_id": 1,
+      "registered_at": "2026-12-21T23:03:29.452483Z"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/events/1/registrations",
+    "status": 409,
+    "response": {
+      "detail": "This email is already registered for the event"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/events/1/registrations",
+    "status": 201,
+    "response": {
+      "name": "Sara Ahmed",
+      "email": "sara@example.com",
+      "id": 2,
+      "event_id": 1,
+      "registered_at": "2026-12-21T23:03:29.471508Z"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/events/1/registrations",
+    "status": 409,
+    "response": {
+      "detail": "Event is at full capacity"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/events/1/registrations",
+    "status": 200,
+    "response": [
+      {
+        "name": "Ali Khan",
+        "email": "ali@example.com",
+        "id": 1,
+        "event_id": 1,
+        "registered_at": "2026-12-21T23:03:29.452483Z"
+      },
+      {
+        "name": "Sara Ahmed",
+        "email": "sara@example.com",
+        "id": 2,
+        "event_id": 1,
+        "registered_at": "2026-12-21T23:03:29.471508Z"
+      }
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/registrations/1",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/events/1/registrations",
+    "status": 201,
+    "response": {
+      "name": "Ahmed",
+      "email": "ahmed@example.com",
+      "id": 3,
+      "event_id": 1,
+      "registered_at": "2026-12-21T23:03:29.507359Z"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/events/1",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "GET",
+    "path": "/events/1",
+    "status": 404,
+    "response": {
+      "detail": "Event not found"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/events",
+    "status": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "string_too_short",
+          "loc": [
+            "body",
+            "title"
+          ],
+          "msg": "String should have at least 1 character",
+          "input": "",
+          "ctx": {
+            "min_length": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/events",
+    "status": 401,
+    "response": {
+      "detail": "Invalid or missing access token"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/events/1/registrations",
+    "status": 404,
+    "response": {
+      "detail": "Event not found"
+    }
+  }
+]

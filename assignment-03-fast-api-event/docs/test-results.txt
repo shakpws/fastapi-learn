@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/scratch/dd64b9dfe415/corporate-event-api
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.16.0, anyio-4.14.2
+collecting ... collected 27 items
+
+tests/test_api.py::test_login PASSED                                     [  3%]
+tests/test_api.py::test_auth_required PASSED                             [  7%]
+tests/test_api.py::test_invalid_and_expired_token PASSED                 [ 11%]
+tests/test_api.py::test_create_and_get_event PASSED                      [ 14%]
+tests/test_api.py::test_list_search_filter_and_pagination PASSED         [ 18%]
+tests/test_api.py::test_update_event PASSED                              [ 22%]
+tests/test_api.py::test_delete_event_and_cascade PASSED                  [ 25%]
+tests/test_api.py::test_missing_event_and_registration PASSED            [ 29%]
+tests/test_api.py::test_invalid_event[changes0] PASSED                   [ 33%]
+tests/test_api.py::test_invalid_event[changes1] PASSED                   [ 37%]
+tests/test_api.py::test_invalid_event[changes2] PASSED                   [ 40%]
+tests/test_api.py::test_invalid_event[changes3] PASSED                   [ 44%]
+tests/test_api.py::test_invalid_event[changes4] PASSED                   [ 48%]
+tests/test_api.py::test_invalid_event[changes5] PASSED                   [ 51%]
+tests/test_api.py::test_invalid_event[changes6] PASSED                   [ 55%]
+tests/test_api.py::test_invalid_event[changes7] PASSED                   [ 59%]
+tests/test_api.py::test_invalid_event[changes8] PASSED                   [ 62%]
+tests/test_api.py::test_invalid_event[changes9] PASSED                   [ 66%]
+tests/test_api.py::test_missing_required_field PASSED                    [ 70%]
+tests/test_api.py::test_invalid_registration[body0] PASSED               [ 74%]
+tests/test_api.py::test_invalid_registration[body1] PASSED               [ 77%]
+tests/test_api.py::test_invalid_registration[body2] PASSED               [ 81%]
+tests/test_api.py::test_registration_add_list_and_cancel PASSED          [ 85%]
+tests/test_api.py::test_duplicate_and_capacity PASSED                    [ 88%]
+tests/test_api.py::test_capacity_cannot_be_reduced_below_attendance PASSED [ 92%]
+tests/test_api.py::test_concurrent_last_seat PASSED                      [ 96%]
+tests/test_api.py::test_docs_and_openapi PASSED                          [100%]
+
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 27 passed, 2 warnings in 6.96s ========================
